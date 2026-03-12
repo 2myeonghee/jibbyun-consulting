@@ -9,39 +9,27 @@
     href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <style>
   /* ═══════════════════════════════════════════════
-     Design Tokens
+     Design Tokens v2 — Purple System
   ═══════════════════════════════════════════════ */
   :root {
-    /* 컬러 */
-    --navy-900: #0b1f3a;
-    --navy-800: #0f2c54;
-    --navy-700: #173d6e;
-    --navy-600: #1e4e8c;
-    --navy-100: #e8eef7;
-    --navy-50:  #f0f4fb;
-    --blue-500: #3b82f6;
-    --blue-100: #dbeafe;
-    --blue-50:  #eff6ff;
-    --red-500:  #ef4444;
-    --red-100:  #fee2e2;
-    --red-50:   #fef2f2;
-    --green-500:#10b981;
-    --green-100:#d1fae5;
-    --amber-500:#f59e0b;
-    --amber-50: #fffbeb;
-    --gray-900: #111827;
-    --gray-700: #374151;
-    --gray-500: #6b7280;
-    --gray-300: #d1d5db;
-    --gray-200: #e5e7eb;
-    --gray-100: #f3f4f6;
-    --gray-50:  #f9fafb;
-    --white:    #ffffff;
-
-    /* 레이아웃 */
-    --sidebar-w: 64px;
-    --panel-w:   328px;
-    --header-h:  54px;
+    --purple:       #6c5ce7;
+    --purple-tint:  rgba(108,92,231,.06);
+    --purple-mid:   rgba(108,92,231,.15);
+    --purple-light: #ede9fd;
+    --sb-bg:        #f8f8fa;
+    --sb-border:    #eee;
+    --success:      #22c55e;
+    --success-bg:   #dcfce7;
+    --fail:         #ef4444;
+    --fail-bg:      #fee2e2;
+    --warn:         #f59e0b;
+    --warn-bg:      #fffbeb;
+    --gray-900:     #1a1a1a;
+    --gray-700:     #555;
+    --gray-400:     #999;
+    --panel-w:      360px;
+    --header-h:     48px;
+    --sidebar-w:    56px;
 
     /* 타이포그래피 */
     --font: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -50,13 +38,6 @@
     --shadow-xs: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
     --shadow-sm: 0 1px 6px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.05);
     --shadow-md: 0 4px 12px rgba(0,0,0,.10), 0 2px 6px rgba(0,0,0,.06);
-
-    /* 반지름 */
-    --r-sm: 8px;
-    --r-md: 12px;
-    --r-lg: 16px;
-    --r-xl: 20px;
-    --r-full: 9999px;
   }
 
   /* ── Reset ──────────────────────────────────── */
@@ -64,7 +45,7 @@
   html, body { height:100%; overflow:hidden; }
   body {
     font-family: var(--font);
-    background: var(--gray-100);
+    background: #f0f0f4;
     color: var(--gray-900);
     -webkit-font-smoothing: antialiased;
   }
@@ -75,11 +56,12 @@
   .app { display:flex; height:100vh; }
 
   /* ═══════════════════════════════════════════════
-     사이드바
+     사이드바 v2 — Light Gray
   ═══════════════════════════════════════════════ */
   .sidebar {
     width: var(--sidebar-w);
-    background: var(--navy-800);
+    background: var(--sb-bg);
+    border-right: 1px solid var(--sb-border);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -89,28 +71,32 @@
   }
   .sb-logo {
     width: 36px; height: 36px;
-    background: var(--white);
-    border-radius: var(--r-sm);
+    background: var(--purple);
+    border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
     margin-bottom: 20px;
+    flex-shrink: 0;
   }
-  .sb-logo svg { width: 20px; height: 20px; color: var(--navy-800); }
+  .sb-logo svg { width: 18px; height: 18px; color: #fff; }
+
   .sb-group { flex:1; width:100%; display:flex; flex-direction:column; align-items:center; gap:2px; }
-  .sb-footer { width:100%; display:flex; flex-direction:column; align-items:center; gap:2px; padding-top:12px; border-top:1px solid rgba(255,255,255,.1); }
+  .sb-footer {
+    width:100%; display:flex; flex-direction:column; align-items:center; gap:2px;
+    padding-top:12px; border-top:1px solid var(--sb-border);
+  }
   .sb-label {
-    font-size:9px; font-weight:600; letter-spacing:.8px;
-    color:rgba(255,255,255,.35); text-transform:uppercase;
+    font-size:8px; font-weight:700; letter-spacing:.8px;
+    color: var(--gray-400); text-transform:uppercase;
     margin: 10px 0 4px; width:100%; text-align:center;
   }
   .si {
-    width:40px; height:40px; border-radius:var(--r-sm);
+    width:40px; height:40px; border-radius:8px;
     display:flex; align-items:center; justify-content:center;
-    color:rgba(255,255,255,.5); cursor:pointer;
+    color: var(--gray-400); cursor:pointer;
     transition: all .15s;
-    position:relative;
   }
-  .si:hover { background:rgba(255,255,255,.08); color:rgba(255,255,255,.85); }
-  .si.active { background:var(--blue-500); color:var(--white); box-shadow:0 2px 8px rgba(59,130,246,.4); }
+  .si:hover { background: var(--purple-tint); color: var(--purple); }
+  .si.active { background: rgba(108,92,231,.08); color: var(--purple); }
   .si svg { width:18px; height:18px; }
 
   /* ═══════════════════════════════════════════════
@@ -119,84 +105,90 @@
   .chat-wrap {
     flex: 1; min-width: 0;
     display: flex; flex-direction: column;
-    background: var(--white);
-    border-right: 1px solid var(--gray-200);
+    background: #fff;
+    border-right: 1px solid #f0f0f0;
   }
-  /* 헤더 */
+
+  /* 헤더 v2 */
   .chat-header {
     height: var(--header-h);
-    border-bottom: 1px solid var(--gray-200);
+    border-bottom: 1px solid #f0f0f0;
     display: flex; align-items: center; justify-content: space-between;
-    padding: 0 22px;
+    padding: 0 18px;
     flex-shrink: 0;
-    background: var(--white);
+    background: #fff;
   }
   .back-btn {
-    display: flex; align-items: center; gap:7px;
+    display: flex; align-items: center; gap:6px;
     font-size: 13px; font-weight: 500; color: var(--gray-700);
-    padding: 6px 10px; border-radius: var(--r-sm);
+    padding: 5px 9px; border-radius: 8px;
     transition: background .12s;
   }
-  .back-btn:hover { background: var(--gray-100); }
-  .back-btn svg { width:15px; height:15px; }
+  .back-btn:hover { background: #f5f5f5; }
+  .back-btn svg { width:14px; height:14px; }
+
   .header-center {
-    font-size: 14px; font-weight: 600; color: var(--gray-900);
+    display: flex; align-items: center; gap: 7px;
+    font-size: 13.5px; font-weight: 600; color: var(--gray-900);
   }
+  .pulse-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--purple);
+    animation: pulse 1.6s infinite;
+    flex-shrink: 0;
+  }
+  @keyframes pulse {
+    0%,100% { opacity:1; transform:scale(1); }
+    50% { opacity:.4; transform:scale(.7); }
+  }
+
   .header-actions { display:flex; gap:8px; align-items:center; }
   .icon-btn {
-    width: 32px; height: 32px;
-    border-radius: var(--r-full);
-    border: 1.5px solid var(--gray-200);
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    border: 1.5px solid #e5e5e5;
     display: flex; align-items: center; justify-content: center;
-    color: var(--gray-500); cursor:pointer;
+    color: var(--gray-400); cursor:pointer;
     transition: all .12s;
     font-size:12px; font-weight:600;
   }
-  .icon-btn:hover { border-color:var(--gray-300); color:var(--gray-700); }
+  .icon-btn:hover { border-color:#ccc; color: var(--gray-700); }
 
   /* 단계 표시 */
   .step-bar {
     display: flex; align-items: center; gap: 0;
-    padding: 10px 22px;
-    border-bottom: 1px solid var(--gray-200);
-    background: var(--gray-50);
+    padding: 9px 18px;
+    border-bottom: 1px solid #f0f0f0;
+    background: #fafafa;
     flex-shrink: 0;
     overflow-x: auto;
   }
   .step-bar::-webkit-scrollbar { display:none; }
-  .step-item {
-    display: flex; align-items: center; gap: 6px;
-    white-space: nowrap;
-  }
+  .step-item { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
   .step-circle {
-    width: 22px; height: 22px;
-    border-radius: var(--r-full);
+    width: 20px; height: 20px;
+    border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    font-size: 10px; font-weight: 700;
-    flex-shrink: 0;
+    font-size: 10px; font-weight: 700; flex-shrink: 0;
   }
-  .step-circle.done { background: var(--blue-500); color: var(--white); }
-  .step-circle.active { background: var(--navy-800); color: var(--white); }
-  .step-circle.pending { background: var(--gray-200); color: var(--gray-500); }
-  .step-label { font-size: 11.5px; font-weight: 500; color: var(--gray-500); }
-  .step-label.done { color: var(--blue-500); }
+  .step-circle.done    { background: var(--purple); color: #fff; }
+  .step-circle.active  { background: var(--gray-900); color: #fff; }
+  .step-circle.pending { background: #e5e7eb; color: #6b7280; }
+  .step-label { font-size: 11px; font-weight: 500; color: #9ca3af; }
+  .step-label.done   { color: var(--purple); }
   .step-label.active { color: var(--gray-900); font-weight: 600; }
-  .step-connector {
-    width: 28px; height: 1px; background: var(--gray-200);
-    margin: 0 6px; flex-shrink: 0;
-  }
-  .step-connector.done { background: var(--blue-500); }
+  .step-connector { width: 24px; height: 1px; background: #e5e7eb; margin: 0 5px; flex-shrink: 0; }
+  .step-connector.done { background: var(--purple); }
 
   /* 메시지 영역 */
   .chat-msgs {
     flex: 1; overflow-y: auto;
-    padding: 24px 24px 12px;
-    display: flex; flex-direction: column;
-    gap: 22px;
+    padding: 22px 22px 12px;
+    display: flex; flex-direction: column; gap: 20px;
     scroll-behavior: smooth;
   }
   .chat-msgs::-webkit-scrollbar { width: 3px; }
-  .chat-msgs::-webkit-scrollbar-thumb { background: var(--gray-200); border-radius:2px; }
+  .chat-msgs::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius:2px; }
 
   /* 메시지 */
   .msg { display:flex; flex-direction:column; animation: msgIn .22s ease; }
@@ -206,14 +198,14 @@
 
   .msg-bubble {
     padding: 12px 16px;
-    border-radius: var(--r-lg);
+    border-radius: 14px;
     font-size: 14px; line-height: 1.65;
     box-shadow: var(--shadow-xs);
   }
   .msg.user .msg-bubble {
-    background: var(--navy-50);
-    border: 1px solid var(--navy-100);
-    border-radius: var(--r-lg) 4px var(--r-lg) var(--r-lg);
+    background: #f5f5f7;
+    border: 1px solid #e2e4e8;
+    border-radius: 14px 4px 14px 14px;
     color: var(--gray-900);
   }
   .msg.ai .msg-bubble {
@@ -225,18 +217,35 @@
   .msg.ai .msg-bubble p { margin-bottom: 7px; }
   .msg.ai .msg-bubble p:last-child { margin-bottom: 0; }
   .msg.ai .msg-bubble strong { color: var(--gray-900); }
-  .msg.ai .msg-bubble em { color: var(--blue-500); font-style: normal; font-weight: 600; }
+  .msg.ai .msg-bubble em { color: var(--purple); font-style: normal; font-weight: 600; }
 
-  /* ── 빠른 답변 버튼 ─────────────────────────── */
-  .qbtns {
-    display: flex; flex-wrap: wrap; gap: 8px;
-    margin-top: 14px;
+  /* AI 라벨 */
+  .ai-label {
+    display: flex; align-items: center; gap: 6px;
+    margin-bottom: 6px;
   }
+  .ai-badge {
+    background: var(--purple); color: #fff;
+    border-radius: 5px; padding: 2px 7px;
+    font-size: 10px; font-weight: 700;
+  }
+  .ai-name {
+    font-size: 12px; color: var(--gray-400); font-weight: 500;
+  }
+  .ai-done {
+    background: var(--purple); color: #fff;
+    border-radius: 12px; padding: 2px 8px;
+    font-size: 8px; font-weight: 700;
+    letter-spacing: .3px;
+  }
+
+  /* ── 빠른 답변 버튼 v2 ──────────────────────── */
+  .qbtns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   .qbtn {
-    padding: 8px 16px;
-    border: 1.5px solid var(--gray-300);
-    border-radius: var(--r-full);
-    background: var(--white);
+    padding: 8px 14px;
+    border: 1.5px solid #d9d9d9;
+    border-radius: 8px;
+    background: #fff;
     font-size: 13px; font-weight: 500;
     color: var(--gray-700);
     cursor: pointer;
@@ -244,301 +253,464 @@
     white-space: nowrap;
     box-shadow: var(--shadow-xs);
   }
-  .qbtn:hover { border-color: var(--navy-600); color: var(--navy-800); box-shadow: var(--shadow-sm); }
-  .qbtn.sel   { border-color: var(--navy-800); background: var(--navy-50); color: var(--navy-800); font-weight: 600; }
+  .qbtn:hover { background: var(--purple-tint); border-color: var(--purple); color: var(--purple); }
+  .qbtn.sel   { border-color: var(--purple); background: var(--purple-tint); color: var(--purple); font-weight: 600; }
   .qbtn:disabled { opacity: .45; cursor: default; pointer-events: none; }
 
   /* ── 케이스 분석 카드 ────────────────────────── */
   .case-area { width: 100%; margin-top: 4px; }
 
-  /* 탭 */
-  .tab-nav {
-    display: flex; border-bottom: 1px solid var(--gray-200);
-    gap: 0; margin-bottom: 1px;
-  }
+  /* 탭 v2 */
+  .tab-nav { display: flex; border-bottom: 1px solid #e5e7eb; gap: 0; margin-bottom: 1px; }
   .tab {
-    padding: 10px 18px;
+    padding: 9px 16px;
     font-size: 13px; font-weight: 500;
-    color: var(--gray-500);
+    color: var(--gray-400);
     cursor: pointer;
     border-bottom: 2px solid transparent;
     margin-bottom: -1px;
     transition: all .13s;
     white-space: nowrap;
+    display: flex; align-items: center; gap: 5px;
   }
-  .tab.on { color: var(--gray-900); font-weight: 700; border-color: var(--navy-800); }
+  .tab.on { color: var(--gray-900); font-weight: 700; border-color: var(--purple); }
   .tab:hover:not(.on) { color: var(--gray-700); }
+
+  /* 탭 카운트 뱃지 */
+  .tc {
+    font-size: 10px; font-weight: 700;
+    background: #e5e7eb; color: #6b7280;
+    border-radius: 8px; padding: 1px 6px;
+    line-height: 1.6;
+  }
+  .tab.on .tc, .tc.on {
+    background: var(--purple); color: #fff;
+  }
 
   .tab-body { padding: 14px 0; display: flex; flex-direction: column; gap: 8px; }
 
   /* 케이스 카드 */
   .cc {
-    border: 1px solid var(--gray-200);
-    border-radius: var(--r-md);
-    padding: 14px 16px;
-    background: var(--white);
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 13px 15px;
+    background: #fff;
     cursor: pointer;
     transition: all .13s;
     box-shadow: var(--shadow-xs);
   }
-  .cc:hover { border-color: var(--gray-300); box-shadow: var(--shadow-sm); transform:translateY(-1px); }
+  .cc:hover { border-color: #d1d5db; box-shadow: var(--shadow-sm); transform:translateY(-1px); }
   .cc .cc-head { display:flex; justify-content:space-between; align-items:flex-start; }
-  .cc .cc-title { font-size: 13.5px; font-weight: 700; color: var(--gray-900); margin-bottom: 4px; }
-  .cc .cc-meta { font-size: 12px; color: var(--gray-500); }
-  .cc .cc-arr { color: var(--gray-300); flex-shrink:0; margin-left:8px; }
+  .cc .cc-title { font-size: 13px; font-weight: 700; color: var(--gray-900); margin-bottom: 3px; }
+  .cc .cc-meta  { font-size: 11.5px; color: var(--gray-400); }
+  .cc .cc-arr   { color: #d1d5db; flex-shrink:0; margin-left:8px; }
 
   /* 배지 */
   .badge {
     display: inline-flex; align-items: center; gap: 4px;
     font-size: 10.5px; font-weight: 700;
-    padding: 3px 8px; border-radius: var(--r-full);
-    letter-spacing: .2px;
+    padding: 2px 8px; border-radius: 20px;
   }
-  .badge.ok   { background: var(--green-100); color: #065f46; }
-  .badge.fail { background: var(--red-100);   color: #991b1b; }
-  .badge.pend { background: var(--amber-50);  color: #92400e; }
+  .badge.ok   { background: var(--success-bg); color: #16a34a; }
+  .badge.fail { background: var(--fail-bg);    color: #dc2626; }
+  .badge.pend { background: #fffbeb;            color: #92400e; }
 
-  /* ── 케이스 상세 카드 ────────────────────────── */
+  /* ── 케이스 상세 카드 v2 ────────────────────── */
   .detail {
-    background: var(--gray-50);
-    border: 1px solid var(--gray-200);
-    border-radius: var(--r-md);
-    padding: 20px 22px;
+    background: #fafafa;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 18px 20px;
     margin-top: 6px;
     animation: msgIn .2s ease;
   }
   .detail-hd {
     font-size: 13px; font-weight: 700;
-    color: var(--navy-800);
-    margin-bottom: 16px;
+    color: var(--gray-900);
+    margin-bottom: 14px;
     padding-bottom: 12px;
-    border-bottom: 1px solid var(--gray-200);
+    padding-left: 10px;
+    border-bottom: 1px solid #e5e7eb;
+    border-left: 2px solid var(--purple);
     display: flex; align-items: center; gap: 8px;
   }
   .detail-section { margin-bottom: 16px; }
   .detail-section:last-child { margin-bottom: 0; }
   .detail-section h4 {
     font-size: 11px; font-weight: 700; letter-spacing: .5px;
-    text-transform: uppercase; color: var(--gray-500);
+    text-transform: uppercase; color: var(--gray-400);
     margin-bottom: 10px;
   }
+  /* 진행 단계 섹션 — 초록 세로 바 */
+  .detail-section.steps-section {
+    padding-left: 10px;
+    border-left: 2px solid var(--success);
+  }
 
-  /* 단계 타임라인 */
+  /* 타임라인 */
   .timeline { display:flex; flex-direction:column; gap:0; }
-  .tl-item { display:flex; gap:12px; }
-  .tl-left { display:flex; flex-direction:column; align-items:center; flex-shrink:0; width:24px; }
+  .tl-item  { display:flex; gap:12px; }
+  .tl-left  { display:flex; flex-direction:column; align-items:center; flex-shrink:0; width:24px; }
   .tl-num {
     width: 24px; height: 24px;
-    background: var(--navy-800);
-    border-radius: var(--r-full);
-    color: var(--white);
+    background: #e5e7eb;
+    border-radius: 50%;
+    color: #6b7280;
     font-size: 11px; font-weight: 700;
     display: flex; align-items: center; justify-content: center;
     flex-shrink: 0;
   }
-  .tl-num.done { background: var(--blue-500); }
-  .tl-line { width:1px; background:var(--gray-200); flex:1; min-height:8px; margin:2px 0; }
+  .tl-num.done    { background: var(--purple); color: #fff; }
+  .tl-num.success { background: var(--success-bg); color: #16a34a; font-weight: 800; }
+  .tl-num.fail    { background: var(--fail-bg);    color: #dc2626; font-weight: 800; }
+  .tl-line { width:1px; background:#e5e7eb; flex:1; min-height:8px; margin:2px 0; }
   .tl-content { padding: 2px 0 16px; flex:1; }
-  .tl-content:last-of-type { padding-bottom:0; }
-  .tl-content h5 { font-size: 13px; font-weight: 600; color: var(--gray-900); margin-bottom: 4px; }
-  .tl-content p  { font-size: 12.5px; color: var(--gray-500); line-height:1.6; }
+  .tl-content h5  { font-size: 13px; font-weight: 600; color: var(--gray-900); margin-bottom: 3px; }
+  .tl-content p   { font-size: 12.5px; color: var(--gray-400); line-height:1.6; }
   .tl-content .tl-stat {
     display: inline-block;
-    background: var(--blue-50); color: var(--blue-500);
-    border: 1px solid var(--blue-100);
-    font-size: 11.5px; font-weight: 700;
-    padding: 2px 8px; border-radius: var(--r-full);
-    margin-top: 4px;
+    background: var(--purple-tint); color: var(--purple);
+    border: 1px solid var(--purple-mid);
+    font-size: 11px; font-weight: 700;
+    padding: 2px 8px; border-radius: 20px; margin-top: 4px;
   }
-  .tl-content .tl-stat.up   { background:var(--green-100); color:#065f46; border-color:#a7f3d0; }
-  .tl-content .tl-stat.down { background:var(--red-100);   color:#991b1b; border-color:#fca5a5; }
+  .tl-content .tl-stat.up   { background: var(--success-bg); color: #16a34a; border-color: #bbf7d0; }
+  .tl-content .tl-stat.down { background: var(--fail-bg);    color: #dc2626; border-color: #fca5a5; }
 
-  /* 하이라이트 박스 */
+  /* 핵심 성공 포인트 */
   .hl-box {
-    background: var(--blue-50);
-    border: 1px solid var(--blue-100);
-    border-left: 4px solid var(--blue-500);
-    border-radius: 0 var(--r-sm) var(--r-sm) 0;
-    padding: 14px 16px;
-    margin-top: 4px;
+    background: #f0fdf4;
+    border-left: 3px solid var(--success);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 16px; margin-top: 4px;
   }
   .hl-box .hl-title {
-    font-size: 12px; font-weight: 700; color: var(--blue-500);
+    font-size: 12px; font-weight: 800; color: #15803d;
     margin-bottom: 8px;
     display: flex; align-items: center; gap: 6px;
   }
   .hl-box ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
   .hl-box ul li {
     font-size: 13px; color: var(--gray-700); line-height: 1.6;
-    padding-left: 16px; position: relative;
+    padding-left: 20px; position: relative;
   }
-  .hl-box ul li::before { content:'›'; position:absolute; left:2px; color:var(--blue-500); font-weight:700; }
-  .hl-box .stat-em { color: var(--blue-500); font-weight: 700; }
-  .hl-box .stat-up { color: var(--green-500); font-weight: 700; }
+  .hl-box ul li::before { content:'✓'; position:absolute; left:2px; color: var(--success); font-weight:700; }
+  .hl-box .stat-em  { color: var(--purple); font-weight: 700; }
+  .hl-box .stat-up  { color: var(--success); font-weight: 700; }
 
-  /* ── 입력 영역 ───────────────────────────────── */
-  .chat-input-area {
-    border-top: 1px solid var(--gray-200);
-    padding: 12px 20px;
-    display: flex; align-items: center; gap: 10px;
-    background: var(--white);
+  /* ── 입력 영역 v2 ───────────────────────────── */
+  .input-area {
+    background: #f5f5f7;
+    border-top: 1px solid #eee;
+    padding: 12px 16px;
     flex-shrink: 0;
   }
+  .input-wrap {
+    display: flex; align-items: center; gap: 8px;
+    background: #fff;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 24px;
+    padding: 4px 6px 4px 12px;
+  }
+  .input-wrap:focus-within { border-color: var(--purple); }
+  .clip-btn {
+    font-size: 16px; padding: 4px; color: var(--gray-400);
+    flex-shrink: 0; line-height:1;
+  }
+  .clip-btn:hover { color: var(--purple); }
   .chat-input {
     flex: 1;
-    border: 1.5px solid var(--gray-200);
-    border-radius: var(--r-full);
-    padding: 10px 20px;
+    border: none; outline: none;
     font-size: 13.5px;
     font-family: var(--font);
-    outline: none;
     color: var(--gray-900);
-    background: var(--gray-50);
-    transition: all .13s;
+    background: transparent;
+    padding: 8px 4px;
   }
-  .chat-input:focus { border-color: var(--navy-600); background: var(--white); box-shadow: 0 0 0 3px rgba(30,78,140,.08); }
-  .chat-input::placeholder { color: var(--gray-300); }
+  .chat-input::placeholder { color: #bbb; }
   .send-btn {
-    width: 40px; height: 40px;
-    background: var(--navy-800);
-    border-radius: var(--r-full);
+    width: 36px; height: 36px;
+    background: var(--purple);
+    border-radius: 10px;
     display: flex; align-items: center; justify-content: center;
-    color: var(--white);
+    color: #fff;
     transition: all .13s;
-    box-shadow: var(--shadow-sm);
     flex-shrink: 0;
   }
-  .send-btn:hover { background: var(--navy-900); box-shadow: var(--shadow-md); }
+  .send-btn:hover { opacity: .88; }
+  .send-btn:active { transform: scale(.95); }
   .send-btn svg { width: 16px; height: 16px; }
 
   /* ── 타이핑 인디케이터 ──────────────────────── */
   .typing { display:flex; gap:4px; align-items:center; padding:6px 0; }
-  .dot { width:7px; height:7px; background:var(--gray-300); border-radius:50%; animation:bounce 1.2s infinite; }
+  .dot { width:7px; height:7px; background:#d1d5db; border-radius:50%; animation:bounce 1.2s infinite; }
   .dot:nth-child(2) { animation-delay:.18s; }
   .dot:nth-child(3) { animation-delay:.36s; }
   @keyframes bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
 
   /* ═══════════════════════════════════════════════
-     오른쪽 패널
+     오른쪽 패널 v2
   ═══════════════════════════════════════════════ */
   .right-panel {
     width: var(--panel-w);
     flex-shrink: 0;
-    background: var(--gray-50);
-    border-left: 1px solid var(--gray-200);
+    background: #fff;
+    border-left: 1px solid #eee;
     display: flex; flex-direction: column;
     overflow: hidden;
   }
+
+  /* 패널 헤더 */
   .rp-header {
-    padding: 16px 20px 14px;
-    border-bottom: 1px solid var(--gray-200);
-    background: var(--white);
+    padding: 14px 16px;
+    border-bottom: 1px solid #eee;
+    background: #fff;
     flex-shrink: 0;
+    display: flex; align-items: center; gap: 10px;
   }
-  .rp-header h2 { font-size: 14px; font-weight: 700; color: var(--gray-900); margin-bottom: 2px; }
-  .rp-header p  { font-size: 12px; color: var(--gray-500); }
+  .rph-icon-wrap {
+    width: 36px; height: 36px; flex-shrink: 0;
+    background: rgba(108,92,231,.1); color: var(--purple);
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .rph-icon-wrap svg { width: 18px; height: 18px; }
+  .rph-text { flex: 1; min-width: 0; }
+  .rph-text h2 { font-size: 13.5px; font-weight: 700; color: var(--gray-900); margin-bottom: 1px; }
+  .rph-text p  { font-size: 11px; color: var(--gray-400); }
+  .rph-help {
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 1.5px solid #e5e7eb;
+    font-size: 11px; font-weight: 700; color: var(--gray-400);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; cursor: pointer;
+  }
+  .rph-help:hover { border-color: var(--purple); color: var(--purple); }
+
   .rp-body { flex:1; overflow-y:auto; }
   .rp-body::-webkit-scrollbar { width:3px; }
-  .rp-body::-webkit-scrollbar-thumb { background:var(--gray-200); border-radius:2px; }
+  .rp-body::-webkit-scrollbar-thumb { background:#e5e7eb; border-radius:2px; }
 
   /* 빈 상태 */
   .rp-empty {
-    padding: 40px 24px;
-    display: flex; flex-direction: column; align-items: center;
-    text-align: center;
+    padding: 40px 20px;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
   }
   .rp-empty .icon-wrap {
-    width: 56px; height: 56px;
-    background: var(--navy-50);
-    border-radius: var(--r-full);
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 14px;
+    width: 52px; height: 52px;
+    background: var(--purple-tint);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; margin-bottom: 12px;
   }
-  .rp-empty .icon-wrap svg { width: 24px; height: 24px; color: var(--navy-600); }
-  .rp-empty h3 { font-size: 14px; font-weight: 700; margin-bottom: 8px; color: var(--gray-900); }
-  .rp-empty p  { font-size: 12.5px; color: var(--gray-500); line-height: 1.7; }
+  .rp-empty .icon-wrap svg { width: 22px; height: 22px; color: var(--purple); }
+  .rp-empty h3 { font-size: 13.5px; font-weight: 700; margin-bottom: 7px; color: var(--gray-900); }
+  .rp-empty p  { font-size: 12px; color: var(--gray-400); line-height: 1.7; }
 
   /* 패널 섹션 */
   .rp-sec {
-    padding: 16px 20px;
-    border-bottom: 1px solid var(--gray-200);
-    background: var(--white);
+    border-bottom: 1px solid #f0f0f0;
+    background: #fff;
     animation: msgIn .25s ease;
   }
   .rp-sec:last-child { border-bottom: none; }
-  .rp-sec-title {
-    font-size: 12.5px; font-weight: 700; color: var(--gray-900);
-    margin-bottom: 12px;
-    display: flex; align-items: center; gap: 6px;
+
+  /* 섹션 타이틀 */
+  .rps-title {
+    font-size: 12px; font-weight: 700; color: var(--gray-900);
+    padding: 12px 16px 8px;
+    display: flex; align-items: center; gap: 5px;
+    cursor: default;
   }
-  .rp-sec-title .dot-dec {
-    width: 6px; height: 6px;
-    background: var(--navy-800); border-radius: 50%;
+  .rps-badge {
+    font-size: 9.5px; font-weight: 700;
+    background: var(--purple); color: #fff;
+    border-radius: 8px; padding: 1px 7px;
+    margin-left: 2px;
+  }
+  .rps-badge.warn-badge    { background: var(--warn); }
+  .rps-badge.success-badge { background: var(--success); }
+  .rps-toggle {
+    margin-left: auto;
+    width: 22px; height: 22px; border-radius: 5px;
+    font-size: 12px; color: var(--gray-400);
+    display: flex; align-items: center; justify-content: center;
+    transition: background .12s;
+  }
+  .rps-toggle:hover { background: #f5f5f5; color: var(--gray-900); }
+
+  .rps-body { padding: 0 16px 14px; }
+  .rps-body.collapsed { display: none; }
+
+  /* 설명 텍스트 */
+  .rp-desc {
+    font-size: 12px; color: var(--gray-700); line-height: 1.7;
+    margin-bottom: 10px;
+  }
+
+  /* 통계 박스 */
+  .stat-box {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;
+    background: var(--purple-tint);
+    border: 1px solid var(--purple-mid);
+    border-radius: 8px; padding: 12px;
+    margin-top: 4px;
+  }
+  .stat-item { text-align: center; }
+  .sv { font-size: 18px; font-weight: 800; color: var(--gray-900); line-height: 1; margin-bottom: 3px; }
+  .sk { font-size: 9px; color: var(--gray-400); }
+
+  /* 화살표 리스트 */
+  .arrow-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .arrow-list li {
+    font-size: 12.5px; color: var(--gray-700); line-height: 1.65;
+    padding-left: 18px; position: relative;
+  }
+  .arrow-list li::before { content: '→'; position:absolute; left:0; color: var(--purple); font-weight: 700; }
+
+  /* 바 차트 */
+  .bar-chart { position: relative; padding-bottom: 4px; }
+  .bar-chart-inner {
+    display: flex; align-items: flex-end; gap: 8px;
+    height: 120px; padding: 0 0 20px; position: relative;
+  }
+  .bc-col {
+    flex: 1; display: flex; flex-direction: column-reverse; align-items: center;
+    gap: 4px; height: 100%; position: relative;
+  }
+  .bc-bar {
+    width: 100%; border-radius: 4px 4px 0 0;
+    transition: height .4s ease;
+    min-height: 4px;
+  }
+  .bc-label {
+    font-size: 9px; color: var(--gray-400); text-align: center;
+    position: absolute; bottom: 0; left: 0; right: 0;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .bc-val {
+    font-size: 9.5px; font-weight: 700; color: var(--gray-700);
+    position: absolute; bottom: 16px; left: 0; right: 0; text-align: center;
+  }
+  .threshold-line {
+    position: absolute; left: 0; right: 0;
+    border-top: 1.5px dashed var(--purple);
+    display: flex; align-items: center; justify-content: flex-end;
+    padding-right: 4px;
+  }
+  .threshold-line span {
+    font-size: 8.5px; font-weight: 700; color: var(--purple);
+    background: #fff; padding: 0 3px;
+  }
+
+  /* 경고 박스 */
+  .warn-box {
+    background: var(--warn-bg);
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+    padding: 12px 14px;
+    display: flex; flex-direction: column; gap: 7px;
+    margin: 0 16px 14px;
+  }
+  .warn-box p {
+    font-size: 12px; color: #92400e; line-height: 1.6;
+  }
+
+  /* 케이스 카드 행 (패널용) */
+  .case-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all .12s;
+    background: #fff;
+    margin-bottom: 7px;
+  }
+  .case-row:last-child { margin-bottom: 0; }
+  .case-row:hover { border-color: var(--purple); background: var(--purple-tint); }
+  .tag {
+    font-size: 11px; font-weight: 700;
+    padding: 2px 7px; border-radius: 4px;
     flex-shrink: 0;
   }
+  .tag.success { background: var(--success-bg); color: #16a34a; }
+  .tag.fail    { background: var(--fail-bg);    color: #dc2626; }
+  .cr-info { flex: 1; min-width: 0; }
+  .cr-name { font-size: 12.5px; font-weight: 700; color: var(--gray-900); }
+  .cr-sub  { font-size: 10.5px; color: var(--gray-400); margin-top: 1px; }
+  .cr-desc { font-size: 11px; color: var(--gray-700); margin-top: 2px; }
+  .cr-arr  { color: #d1d5db; flex-shrink: 0; font-size: 18px; line-height: 1; }
 
-  /* 인사이트 카드 */
-  .insight-card {
-    background: var(--navy-50);
-    border: 1px solid var(--navy-100);
-    border-left: 3px solid var(--navy-800);
-    border-radius: 0 var(--r-sm) var(--r-sm) 0;
-    padding: 12px 14px;
-    margin-bottom: 8px;
-    font-size: 12.5px; color: var(--gray-700); line-height: 1.65;
+  /* 문서 행 */
+  .doc-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #fff;
+    margin-bottom: 7px;
   }
-  .insight-card:last-child { margin-bottom: 0; }
-  .insight-card strong { color: var(--navy-800); }
-  .insight-card .em-num { color: var(--blue-500); font-weight: 700; }
+  .doc-row:last-child { margin-bottom: 0; }
+  .doc-row.pending { border: 1px dashed #d1d5db; opacity: .7; }
+  .doc-status {
+    font-size: 10px; font-weight: 700;
+    padding: 2px 7px; border-radius: 20px; flex-shrink: 0;
+  }
+  .doc-status.done { background: var(--success-bg); color: #16a34a; }
+  .doc-status.pend { background: #f3f4f6; color: #9ca3af; }
+  .doc-info { flex: 1; min-width: 0; }
+  .doc-name { font-size: 12.5px; font-weight: 600; color: var(--gray-900); }
+  .doc-fmt  { font-size: 10.5px; color: var(--gray-400); margin-top: 1px; }
+  .doc-dl {
+    background: var(--purple); color: #fff;
+    border-radius: 6px; padding: 4px 10px;
+    font-size: 12px; font-weight: 600;
+    cursor: pointer; flex-shrink: 0;
+    font-family: var(--font);
+  }
+  .doc-dl:hover { opacity: .85; }
 
-  /* 경고 카드 */
-  .warn-card {
-    background: var(--red-50);
-    border: 1px solid var(--red-100);
-    border-left: 3px solid var(--red-500);
-    border-radius: 0 var(--r-sm) var(--r-sm) 0;
-    padding: 10px 14px;
-    margin-bottom: 8px;
-    font-size: 12px; color: var(--gray-700); line-height: 1.6;
-    display: flex; gap: 8px; align-items: flex-start;
+  /* 법령 행 */
+  .law-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    cursor: pointer; background: #fff;
+    margin-bottom: 7px; transition: all .12s;
   }
-  .warn-card:last-child { margin-bottom: 0; }
-  .warn-card svg { width: 14px; height: 14px; color: var(--red-500); flex-shrink: 0; margin-top: 1px; }
+  .law-row:last-child { margin-bottom: 0; }
+  .law-row:hover { border-color: #d1d5db; box-shadow: var(--shadow-xs); }
+  .law-icon-wrap {
+    width: 30px; height: 30px; flex-shrink: 0;
+    background: #f3f4f6; color: #6b7280;
+    border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .law-icon-wrap svg { width: 14px; height: 14px; }
+  .law-info { flex: 1; min-width: 0; }
+  .law-name { font-size: 12px; font-weight: 600; color: var(--gray-900); }
+  .law-sub  { font-size: 10.5px; color: var(--gray-400); margin-top: 1px; }
+  .law-arr  { color: #d1d5db; flex-shrink: 0; font-size: 18px; line-height: 1; }
 
-  /* 소형 링크 카드 */
-  .link-card {
-    border: 1px solid var(--gray-200);
-    border-radius: var(--r-sm);
-    padding: 11px 14px;
-    background: var(--white);
-    display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 7px; cursor: pointer;
-    transition: all .12s;
-    box-shadow: var(--shadow-xs);
+  /* 고정 CTA */
+  .rp-cta {
+    position: sticky; bottom: 0;
+    background: #fff;
+    padding: 12px 16px;
+    border-top: 1px solid #eee;
+    flex-shrink: 0;
   }
-  .link-card:last-child { margin-bottom: 0; }
-  .link-card:hover { border-color: var(--gray-300); box-shadow: var(--shadow-sm); transform:translateY(-1px); }
-  .link-card .lc-l { flex:1; min-width:0; }
-  .link-card .lc-title { font-size: 12.5px; font-weight: 600; color: var(--gray-900); margin-bottom: 2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .link-card .lc-sub  { font-size: 11px; color: var(--gray-500); }
-  .link-card .lc-icon { width: 20px; height: 20px; color: var(--gray-300); flex-shrink: 0; margin-left: 8px; }
-
-  /* 통계 행 */
-  .stat-row {
-    display: flex; gap: 8px; margin-bottom: 12px;
+  .cta-btn {
+    width: 100%;
+    background: var(--purple); color: #fff;
+    border-radius: 10px; padding: 12px;
+    font-size: 14px; font-weight: 700;
+    font-family: var(--font); cursor: pointer;
+    transition: opacity .13s;
   }
-  .stat-chip {
-    flex:1; background:var(--navy-50);
-    border:1px solid var(--navy-100);
-    border-radius: var(--r-sm);
-    padding: 10px 12px; text-align: center;
-  }
-  .stat-chip .sv { font-size: 18px; font-weight: 800; color: var(--navy-800); line-height: 1; margin-bottom: 3px; }
-  .stat-chip .sk { font-size: 10.5px; color: var(--gray-500); font-weight: 500; }
-  .stat-chip.blue { background: var(--blue-50); border-color: var(--blue-100); }
-  .stat-chip.blue .sv { color: var(--blue-500); }
-  .stat-chip.green { background: var(--green-100); border-color: #a7f3d0; }
-  .stat-chip.green .sv { color: #065f46; }
+  .cta-btn:hover  { opacity: .9; }
+  .cta-btn:active { transform: scale(.98); }
 
   /* ── 도움말 모달 ─────────────────────────────── */
   .modal-overlay {
@@ -550,56 +722,108 @@
   }
   .modal-overlay.visible { opacity:1; pointer-events:all; }
   .modal {
-    background: var(--white);
-    border-radius: var(--r-xl);
-    padding: 28px 32px;
-    max-width: 420px; width: 90%;
+    background: #fff;
+    border-radius: 18px;
+    padding: 26px 30px;
+    max-width: 400px; width: 90%;
     box-shadow: 0 12px 40px rgba(0,0,0,.16);
     transform: scale(.96); transition: transform .2s;
   }
   .modal-overlay.visible .modal { transform: scale(1); }
   .modal h3 { font-size: 16px; font-weight: 700; margin-bottom: 12px; color: var(--gray-900); }
   .modal p  { font-size: 13.5px; line-height: 1.75; color: var(--gray-700); margin-bottom: 20px; }
-  .modal .close { padding: 9px 22px; background: var(--navy-800); color: var(--white); border-radius: var(--r-sm); font-size: 13px; font-weight: 600; font-family: var(--font); }
-  .modal .close:hover { background: var(--navy-900); }
+  .modal .close {
+    padding: 9px 22px; background: var(--purple); color: #fff;
+    border-radius: 8px; font-size: 13px; font-weight: 600; font-family: var(--font);
+  }
+  .modal .close:hover { opacity: .88; }
   </style>
 </head>
 <body>
 <div class="app">
 
-  <!-- ══════════════════ 사이드바 ══════════════════ -->
+  <!-- ══════════════════ 사이드바 v2 ══════════════════ -->
   <nav class="sidebar">
+    <!-- A 로고 — 보라 원형 -->
     <div class="sb-logo">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
         <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
         <polyline points="9 22 9 12 15 12 15 22"/>
       </svg>
     </div>
+
     <div class="sb-group">
-      <div class="si active" title="AI 상담">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      </div>
+      <!-- 서비스 섹션 -->
       <div class="sb-label">서비스</div>
+      <div class="si active" title="프로필">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+      </div>
+      <div class="si" title="채팅">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+      </div>
       <div class="si" title="문서">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+        </svg>
       </div>
-      <div class="si" title="법령">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      <div class="si" title="게시판">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <line x1="3" y1="9" x2="21" y2="9"/>
+          <line x1="3" y1="15" x2="21" y2="15"/>
+          <line x1="9" y1="9" x2="9" y2="21"/>
+        </svg>
       </div>
+
+      <!-- APT 섹션 -->
       <div class="sb-label">APT</div>
-      <div class="si" title="단지 정보">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      <div class="si active" title="비교검색">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
       </div>
-      <div class="si" title="알림">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <div class="si" title="우리단지">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="7" width="20" height="14" rx="2"/>
+          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+        </svg>
+      </div>
+
+      <!-- 관리 섹션 -->
+      <div class="sb-label">관리</div>
+      <div class="si" title="수신함">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.68h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+      </div>
+      <div class="si" title="파일">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+        </svg>
       </div>
     </div>
+
     <div class="sb-footer">
       <div class="si" title="설정">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
       </div>
-      <div class="si" title="로그아웃">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      <div class="si active" title="검색">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
       </div>
     </div>
   </nav>
@@ -607,18 +831,20 @@
   <!-- ══════════════════ 채팅 영역 ══════════════════ -->
   <div class="chat-wrap">
 
-    <!-- 헤더 -->
+    <!-- 헤더 v2 -->
     <div class="chat-header">
       <button class="back-btn" onclick="confirmBack()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
         이전
       </button>
-      <div class="header-center" id="headerTitle">타 단지 비교 컨설팅</div>
+      <div class="header-center">
+        <span class="pulse-dot"></span>
+        <span id="headerTitle">타 단지 비교 분석 중</span>
+      </div>
       <div class="header-actions">
         <div class="icon-btn" onclick="showHelp()" title="도움말">?</div>
-        <div class="icon-btn" title="공유">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-        </div>
       </div>
     </div>
 
@@ -648,28 +874,46 @@
     <!-- 메시지 목록 -->
     <div class="chat-msgs" id="msgs"></div>
 
-    <!-- 입력 -->
-    <div class="chat-input-area">
-      <input type="text" id="chatInput" class="chat-input"
-        placeholder="궁금한 점을 직접 입력하세요..."
-        onkeydown="if(event.key==='Enter')sendFree()">
-      <button class="send-btn" onclick="sendFree()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-      </button>
+    <!-- 입력 v2 -->
+    <div class="input-area">
+      <div class="input-wrap">
+        <button class="clip-btn" title="파일 첨부">📎</button>
+        <input type="text" id="chatInput" class="chat-input"
+          placeholder="직접 입력하세요…"
+          onkeydown="if(event.key==='Enter')sendFree()">
+        <button class="send-btn" onclick="sendFree()" title="전송">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </div>
 
-  <!-- ══════════════════ 오른쪽 패널 ══════════════════ -->
-  <aside class="right-panel">
+  <!-- ══════════════════ 오른쪽 패널 v2 ══════════════════ -->
+  <aside class="right-panel" id="rightPanel">
     <div class="rp-header">
-      <h2 id="rpTitle">비교 분석 대시보드</h2>
-      <p id="rpSub">상담을 시작하면 분석 결과가 실시간으로 표시됩니다</p>
+      <div class="rph-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+          <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+          <line x1="9" y1="12" x2="15" y2="12"/>
+          <line x1="9" y1="16" x2="13" y2="16"/>
+        </svg>
+      </div>
+      <div class="rph-text">
+        <h2 id="rpTitle">비교 분석 대시보드</h2>
+        <p id="rpSub">상담을 시작하면 분석 결과가 표시됩니다</p>
+      </div>
+      <button class="rph-help" onclick="showHelp()" title="도움말">?</button>
     </div>
     <div class="rp-body" id="rpBody">
       <div class="rp-empty">
         <div class="icon-wrap">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
           </svg>
         </div>
         <h3>분석 준비 완료</h3>
@@ -698,12 +942,12 @@
 /* ═══════════════════════════════════════════════
    상태
 ═══════════════════════════════════════════════ */
-let phase = 0;          // 0=시작 1=사유선택 2=세대수선택 3=결과
+let phase = 0;
 let reason = null;
 let units  = null;
 let curTab = 'cases';
 
-const $msgs  = document.getElementById('msgs');
+const $msgs   = document.getElementById('msgs');
 const $rpBody = document.getElementById('rpBody');
 
 /* ═══════════════════════════════════════════════
@@ -713,7 +957,7 @@ window.addEventListener('load', () => {
   setTimeout(() => {
     addAI(
       `안녕하세요! <strong>아파트집사 타 단지 비교 컨설팅</strong>입니다.<br>
-       전국 <em>32개 단지</em>의 유사 사례를 바탕으로 최적 전략을 분석해 드립니다.<br><br>
+       전국 <strong style="color:#6c5ce7">32개 단지</strong>의 유사 사례를 바탕으로 최적 전략을 분석해 드립니다.<br><br>
        어떤 사안에 대해 도움이 필요하신가요?`,
       [
         { t:'회장·임원 해임',    a: () => chooseTopic('해임') },
@@ -739,7 +983,7 @@ function chooseTopic(t) {
     addUser(topicLabel(t) + ' 관련 상담을 원합니다.');
     showTyping(() => {
       addAI(`<strong>${topicLabel(t)}</strong> 시나리오는 현재 베타 준비 중입니다.<br>
-             지금은 <em>회장·임원 해임</em> 시나리오가 완성되어 있습니다. 시작하시겠어요?`,
+             지금은 <strong style="color:#6c5ce7">회장·임원 해임</strong> 시나리오가 완성되어 있습니다. 시작하시겠어요?`,
         [{ t: '회장·임원 해임 시작', a: () => { phase=1; chooseTopic('해임'); } }]);
       phase = 1;
     });
@@ -788,7 +1032,7 @@ function chooseReason(r) {
   setStep(2, 'done'); setStep(3, 'active');
 
   const guideTexts = {
-    '회의 미소집': '회의 미소집 <strong>3회 이상</strong>은 공동주택관리법 시행령 제12조의 명백한 해임 사유입니다.',
+    '회의 미소집': '회의 미소집 <strong style="color:#6c5ce7">3회 이상</strong>은 공동주택관리법 시행령 제12조의 명백한 해임 사유입니다.',
     '회계 비공개': '회계 비공개는 입주민의 알 권리 침해로, 관리규약 위반에 해당합니다.',
     '독단적 운영': '의결 없는 독단적 운영은 대표 기능 상실로 해임 사유가 됩니다.',
     '직권 남용':   '직권 남용은 형사·민사 책임과 함께 해임 사유가 될 수 있습니다.',
@@ -822,18 +1066,19 @@ function chooseUnits(u) {
   setStep(3, 'done'); setStep(4, 'active');
 
   const minReq = {
-    '500미만':   '전체 세대의 <strong>1/5 이상</strong> 서면 동의',
-    '500~1000':  '전체 세대의 <strong>1/4 이상</strong> 서면 동의',
-    '1000이상':  '전체 세대의 <strong>1/3 이상</strong> (최소 400세대) 서면 동의',
+    '500미만':   '전체 세대의 <strong style="color:#6c5ce7">1/5 이상</strong> 서면 동의',
+    '500~1000':  '전체 세대의 <strong style="color:#6c5ce7">1/4 이상</strong> 서면 동의',
+    '1000이상':  '전체 세대의 <strong style="color:#6c5ce7">1/3 이상</strong> (최소 400세대) 서면 동의',
   }[u];
 
   showTyping(() => {
     addAI(
       `<strong>${uLabel}</strong> 기준으로 해임 절차를 안내해 드립니다.<br><br>
        법적 요건: ${minReq}가 필요합니다.<br><br>
-       유사 규모 단지 <em>32개 사례</em> 분석 결과, 귀 단지와 가장 유사한 성공 사례는<br>
-       <strong>○○아파트(1,200세대, 서울 강남)</strong>입니다. 안내문 3회 발송으로 <strong style="color:#10b981">참여율 26% 상승</strong>을 달성했습니다.<br><br>
-       아래 탭에서 유사 사례, 필요 서식, 관련 법령을 확인하세요.`
+       유사 규모 단지 <strong style="color:#6c5ce7">32개 사례</strong> 분석 결과, 귀 단지와 가장 유사한 성공 사례는<br>
+       <strong>○○아파트(1,200세대, 서울 강남)</strong>입니다. 안내문 3회 발송으로 <strong style="color:#22c55e">참여율 26% 상승</strong>을 달성했습니다.<br><br>
+       아래 탭에서 유사 사례, 필요 서식, 관련 법령을 확인하세요.`,
+      null, true  /* isDone=true */
     );
     setTimeout(() => {
       appendTabs();
@@ -853,11 +1098,17 @@ function appendTabs() {
   const nav = document.createElement('div');
   nav.className = 'tab-nav';
   nav.id = 'tabNav';
-  [['cases','유사 사례'],['docs','문서 서식'],['laws','관련 법령']].forEach(([id,lbl]) => {
+
+  const tabDefs = [
+    ['cases','유사 사례','3'],
+    ['docs','문서 서식','4'],
+    ['laws','관련 법령','3']
+  ];
+  tabDefs.forEach(([id, lbl, cnt]) => {
     const el = document.createElement('div');
     el.className = 'tab' + (id===curTab?' on':'');
-    el.textContent = lbl;
     el.dataset.id = id;
+    el.innerHTML = `${lbl}<span class="tc${id===curTab?' on':''}">${cnt}</span>`;
     el.onclick = () => switchTab(id);
     nav.appendChild(el);
   });
@@ -876,7 +1127,10 @@ function appendTabs() {
 function switchTab(id) {
   curTab = id;
   document.querySelectorAll('#tabNav .tab').forEach(el => {
-    el.classList.toggle('on', el.dataset.id === id);
+    const isOn = el.dataset.id === id;
+    el.classList.toggle('on', isOn);
+    const tc = el.querySelector('.tc');
+    if (tc) tc.classList.toggle('on', isOn);
   });
   renderTab(id);
 }
@@ -889,8 +1143,8 @@ function renderTab(id) {
   if (id === 'cases') {
     const cases = [
       { title:'○○아파트 (1,200세대, 서울 강남)', meta:'해임 완료 · 2024.03~06 (3개월)', badge:'ok', bLabel:'성공' },
-      { title:'○○아파트 (1,500세대, 인천 부평)', meta:'해임 완료 · 2024.01~04 (3.5개월)', badge:'ok', bLabel:'성공' },
-      { title:'○○아파트 (800세대, 경기 부천)',   meta:'절차 하자 무효 · 2023.09~11', badge:'fail', bLabel:'실패' },
+      { title:'△△아파트 (1,500세대, 인천 부평)', meta:'해임 완료 · 2024.01~04 (3.5개월)', badge:'ok', bLabel:'성공' },
+      { title:'□□아파트 (800세대, 경기 부천)',   meta:'절차 하자 무효 · 2023.09~11', badge:'fail', bLabel:'실패' },
     ];
     cases.forEach((c, i) => {
       const card = document.createElement('div');
@@ -925,7 +1179,7 @@ function renderTab(id) {
             <div class="cc-title">${doc.t}</div>
             <div class="cc-meta">${doc.d}</div>
           </div>
-          <button onclick="dlDoc('${doc.t}')" style="font-size:11.5px;font-weight:600;color:#1e4e8c;background:#eff6ff;border:1px solid #dbeafe;padding:5px 12px;border-radius:20px;cursor:pointer;font-family:var(--font);">↓ 다운로드</button>
+          <button onclick="dlDoc('${doc.t}')" style="font-size:11.5px;font-weight:600;color:#fff;background:#6c5ce7;border:none;padding:5px 12px;border-radius:8px;cursor:pointer;font-family:var(--font);">↓ 다운로드</button>
         </div>
       `;
       body.appendChild(card);
@@ -936,7 +1190,6 @@ function renderTab(id) {
       { t:'공동주택관리법 시행령 제12조①', d:'임원 해임 서면 동의 요건' },
       { t:'공동주택관리법 시행령 제12조②', d:'서면 동의 방법 및 절차' },
       { t:'공동주택관리법 시행령 제12조③', d:'의결 정족수 및 무효 처리' },
-      { t:'공동주택관리법 제14조',          d:'입대의 구성원 자격 및 해임' },
     ];
     laws.forEach(l => {
       const card = document.createElement('div');
@@ -957,15 +1210,15 @@ function renderTab(id) {
   scrollBot();
 }
 
-/* ── 케이스 상세 카드 ──────────────────────────── */
+/* ── 케이스 상세 카드 v2 ─────────────────────── */
 const caseData = [
   {
     title: '자문사례 #2024-031 · ○○아파트 (서울 강남, 1,200세대)',
     steps: [
-      { label: '서면 동의 확보', desc: '동별 대표자 직접 전달 (2주)', stat: null },
-      { label: '1차 투표 실시', desc: '참여율 부족으로 부결', stat: { t:'참여율 42%', cls:'down' } },
-      { label: '안내문 3회 발송', desc: '게시판 + 우편함 + 앱 동시 진행', stat: { t:'참여율 26% ↑', cls:'up' } },
-      { label: '재투표 → 해임 확정', desc: '참여율 68%, 찬성 71% 달성', stat: { t:'해임 완료 ✓', cls:'up' } },
+      { label: '서면 동의 확보', desc: '동별 대표자 직접 전달 (2주)', stat: null, type: 'done' },
+      { label: '1차 투표 실시', desc: '참여율 부족으로 부결', stat: { t:'참여율 42%', cls:'down' }, type: 'fail' },
+      { label: '안내문 3회 발송', desc: '게시판 + 우편함 + 앱 동시 진행', stat: { t:'참여율 26% ↑', cls:'up' }, type: 'done' },
+      { label: '재투표 → 해임 확정', desc: '참여율 68%, 찬성 71% 달성', stat: { t:'해임 완료 ✓', cls:'up' }, type: 'success' },
     ],
     points: [
       '안내문 반복 발송으로 참여율 <span class="stat-up">26% 상승</span>',
@@ -974,12 +1227,12 @@ const caseData = [
     ]
   },
   {
-    title: '자문사례 #2024-018 · ○○아파트 (인천 부평, 1,500세대)',
+    title: '자문사례 #2024-018 · △△아파트 (인천 부평, 1,500세대)',
     steps: [
-      { label: '서면 동의 선(先) 확보', desc: '523세대 확보 (요건 500세대)', stat: { t:'목표 초과 달성', cls:'' } },
-      { label: '1·2차 안내 발송', desc: '우편함 + 앱 푸시 알림', stat: null },
-      { label: '3차 안내 — 방문', desc: '직접 초인종 방문 캠페인', stat: { t:'참여율 +22% ↑', cls:'up' } },
-      { label: '투표 → 해임 확정', desc: '참여율 78%, 찬성 65%', stat: { t:'해임 완료 ✓', cls:'up' } },
+      { label: '서면 동의 선(先) 확보', desc: '523세대 확보 (요건 500세대)', stat: { t:'목표 초과 달성', cls:'' }, type: 'done' },
+      { label: '1·2차 안내 발송', desc: '우편함 + 앱 푸시 알림', stat: null, type: 'done' },
+      { label: '3차 안내 — 방문', desc: '직접 초인종 방문 캠페인', stat: { t:'참여율 +22% ↑', cls:'up' }, type: 'done' },
+      { label: '투표 → 해임 확정', desc: '참여율 78%, 찬성 65%', stat: { t:'해임 완료 ✓', cls:'up' }, type: 'success' },
     ],
     points: [
       '3단계 안내 전략(우편→앱→방문)으로 <span class="stat-up">참여율 극대화</span>',
@@ -988,12 +1241,12 @@ const caseData = [
     ]
   },
   {
-    title: '자문사례 #2023-055 · ○○아파트 (경기 부천, 800세대) — 실패',
+    title: '자문사례 #2023-055 · □□아파트 (경기 부천, 800세대) — 실패',
     steps: [
-      { label: '해임 + 관리업체 교체 동시 상정', desc: '2개 안건 병행 공고', stat: null },
-      { label: '법원: 복수 안건 동시 처리 위반', desc: '절차 하자로 무효 결정', stat: { t:'절차 무효', cls:'down' } },
-      { label: '재투표 청구', desc: '비용 및 시간 손실 발생', stat: { t:'2개월 지연', cls:'down' } },
-      { label: '최종 재진행', desc: '단독 안건으로 분리 후 성공', stat: { t:'완료 (지연)', cls:'' } },
+      { label: '해임 + 관리업체 교체 동시 상정', desc: '2개 안건 병행 공고', stat: null, type: 'done' },
+      { label: '법원: 복수 안건 동시 처리 위반', desc: '절차 하자로 무효 결정', stat: { t:'절차 무효', cls:'down' }, type: 'fail' },
+      { label: '재투표 청구', desc: '비용 및 시간 손실 발생', stat: { t:'2개월 지연', cls:'down' }, type: 'fail' },
+      { label: '최종 재진행', desc: '단독 안건으로 분리 후 성공', stat: { t:'완료 (지연)', cls:'' }, type: 'done' },
     ],
     points: [
       '<span class="stat-em" style="color:#ef4444">단일 안건 원칙</span> 필수 — 병행 진행 절대 금지',
@@ -1013,33 +1266,43 @@ function toggleDetail(card, idx, container) {
   div.className = 'detail';
   div.dataset.idx = String(idx);
 
+  const tlHtml = d.steps.map((s, i) => {
+    let numCls = 'done';
+    if (s.type === 'fail')    numCls = 'fail';
+    if (s.type === 'success') numCls = 'success';
+    return `
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-num ${numCls}">${i+1}</div>
+          ${i < d.steps.length-1 ? '<div class="tl-line"></div>' : ''}
+        </div>
+        <div class="tl-content">
+          <h5>${s.label}</h5>
+          <p>${s.desc}</p>
+          ${s.stat ? `<span class="tl-stat ${s.stat.cls}">${s.stat.t}</span>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+
   div.innerHTML = `
     <div class="detail-hd">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+      </svg>
       ${d.title}
     </div>
-    <div class="detail-section">
+    <div class="detail-section steps-section">
       <h4>진행 단계</h4>
-      <div class="timeline">
-        ${d.steps.map((s, i) => `
-          <div class="tl-item">
-            <div class="tl-left">
-              <div class="tl-num done">${i+1}</div>
-              ${i < d.steps.length-1 ? '<div class="tl-line"></div>' : ''}
-            </div>
-            <div class="tl-content">
-              <h5>${s.label}</h5>
-              <p>${s.desc}</p>
-              ${s.stat ? `<span class="tl-stat ${s.stat.cls}">${s.stat.t}</span>` : ''}
-            </div>
-          </div>
-        `).join('')}
-      </div>
+      <div class="timeline">${tlHtml}</div>
     </div>
     <div class="detail-section">
       <div class="hl-box">
         <div class="hl-title">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
           핵심 성공 포인트
         </div>
         <ul>${d.points.map(p => `<li>${p}</li>`).join('')}</ul>
@@ -1063,7 +1326,7 @@ function showLaw(t) {
 }
 
 /* ═══════════════════════════════════════════════
-   오른쪽 패널
+   오른쪽 패널 v2
 ═══════════════════════════════════════════════ */
 function updateRpPartial() {
   document.getElementById('rpTitle').textContent = '분석 진행 중…';
@@ -1072,7 +1335,8 @@ function updateRpPartial() {
     <div class="rp-empty">
       <div class="icon-wrap">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+          <polyline points="23 4 23 10 17 10"/>
+          <polyline points="1 20 1 14 7 14"/>
           <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
         </svg>
       </div>
@@ -1086,136 +1350,238 @@ function renderFullPanel() {
   document.getElementById('rpTitle').textContent = '회장 해임 건';
   document.getElementById('rpSub').textContent = '상담 내역 요약 및 관련 자료';
 
+  /* 섹션 토글 헬퍼 */
+  function mkToggle(id) {
+    return `<button class="rps-toggle" onclick="toggleSec('${id}')">∧</button>`;
+  }
+
   $rpBody.innerHTML = `
-    <!-- 통계 요약 -->
+    <!-- 섹션 1: 비교 분석 결과 -->
     <div class="rp-sec">
-      <div class="rp-sec-title"><div class="dot-dec"></div>비교 분석 결과</div>
-      <div class="stat-row">
-        <div class="stat-chip"><div class="sv">32</div><div class="sk">분석 사례</div></div>
-        <div class="stat-chip blue"><div class="sv">27</div><div class="sk">성공 사례</div></div>
-        <div class="stat-chip green"><div class="sv">84%</div><div class="sk">성공률</div></div>
+      <div class="rps-title">
+        📊 비교 분석 결과
+        <span class="rps-badge">3건</span>
+        ${mkToggle('sec1')}
       </div>
-      <div class="insight-card">
-        성공 <em class="em-num">27건</em>의 공통점은 <strong>안내문 3회 이상 발송</strong>과 해임 사유의 구체적 명시입니다.
-      </div>
-      <div class="insight-card">
-        실패 5건은 모두 <strong>다른 안건과의 동시 진행</strong>으로 인한 절차 하자가 원인이었습니다.
+      <div class="rps-body" id="sec1">
+        <p class="rp-desc">
+          총 3건의 유사 사례를 분석했습니다. 성공한 2건의 공통점은
+          <strong>안내문 3회 이상 발송</strong>과 해임 사유의 구체적 명시입니다.
+          실패한 1건은 다른 안건과 동시 진행으로 인한 절차 하자가 원인이었습니다.
+        </p>
+        <div class="stat-box">
+          <div class="stat-item"><div class="sv">32</div><div class="sk">분석 사례</div></div>
+          <div class="stat-item"><div class="sv">27</div><div class="sk">성공 사례</div></div>
+          <div class="stat-item"><div class="sv">84%</div><div class="sk">성공률</div></div>
+        </div>
       </div>
     </div>
 
-    <!-- 우리 단지 적용 -->
+    <!-- 섹션 2: 우리 단지 적용 -->
     <div class="rp-sec">
-      <div class="rp-sec-title"><div class="dot-dec"></div>우리 단지 적용 전략</div>
-      <div class="insight-card">
-        세대수와 사유가 <strong>○○아파트(1,200세대)</strong>와 유사하므로 동일 전략이 유효합니다.
+      <div class="rps-title">
+        🏢 우리 단지 적용
+        ${mkToggle('sec2')}
       </div>
-      <div class="insight-card">
-        안내문 3회 발송 시 참여율 <strong><em class="em-num">60%</em> 이상</strong> 달성 가능성이 높습니다.
-      </div>
-      <div class="insight-card">
-        다른 안건(관리업체 교체 등)과의 <strong>동시 진행은 반드시 피해야</strong> 합니다.
+      <div class="rps-body" id="sec2">
+        <ul class="arrow-list">
+          <li>세대수(1,200)와 사유(회의 미소집)가 ○○아파트와 유사하므로 <strong>같은 전략이 유효</strong>합니다.</li>
+          <li>안내문 3회 발송 시 참여율 <strong>60% 이상</strong> 달성 가능성이 높습니다.</li>
+          <li>다만 <strong>동시 진행을 피해야</strong> 합니다.</li>
+        </ul>
       </div>
     </div>
 
-    <!-- 주의사항 -->
+    <!-- 섹션 3: 참여율 비교 차트 -->
     <div class="rp-sec">
-      <div class="rp-sec-title"><div class="dot-dec"></div>⚠ 주의사항</div>
-      <div class="warn-card">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        서면 동의 없이 투표만으로 진행하면 해임 절차가 <strong>무효</strong> 처리될 수 있습니다.
+      <div class="rps-title">
+        📈 참여율 비교
+        ${mkToggle('sec3')}
       </div>
-      <div class="warn-card">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        관리업체 변경 등 다른 안건과 <strong>동시 진행 금지</strong>. 절차 하자 위험이 큽니다.
-      </div>
-      <div class="warn-card">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        동의서는 <strong>입주자(소유자) 본인</strong>만 서명 가능. 세입자 서명은 무효입니다.
-      </div>
-      <div class="warn-card">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        투표 참여율 과반 미달 시 <strong>재투표</strong>가 필요합니다. 안내문 반복으로 관리하세요.
+      <div class="rps-body" id="sec3">
+        <div class="bar-chart">
+          <div class="bar-chart-inner">
+            <div class="bc-col">
+              <div class="bc-bar" style="height:42%;background:#ef4444"></div>
+              <div class="bc-label">○○(1차)</div>
+              <div class="bc-val">42%</div>
+            </div>
+            <div class="bc-col">
+              <div class="bc-bar" style="height:68%;background:#22c55e"></div>
+              <div class="bc-label">○○(재)</div>
+              <div class="bc-val">68%</div>
+            </div>
+            <div class="bc-col">
+              <div class="bc-bar" style="height:72%;background:#22c55e"></div>
+              <div class="bc-label">△△</div>
+              <div class="bc-val">72%</div>
+            </div>
+            <div class="bc-col">
+              <div class="bc-bar" style="height:45%;background:#ef4444"></div>
+              <div class="bc-label">□□</div>
+              <div class="bc-val">45%</div>
+            </div>
+            <div class="bc-col">
+              <div class="bc-bar" style="height:65%;background:#6c5ce7"></div>
+              <div class="bc-label">우리단지</div>
+              <div class="bc-val" style="color:#6c5ce7">65%</div>
+            </div>
+          </div>
+          <div class="threshold-line" style="bottom:calc(50% + 20px)">
+            <span>과반 50%</span>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 유사 사례 -->
+    <!-- 섹션 4: 주의사항 -->
     <div class="rp-sec">
-      <div class="rp-sec-title"><div class="dot-dec"></div>유사 사례</div>
-      <div class="link-card" onclick="gotoCase(0)">
-        <div class="lc-l">
-          <div class="lc-title">○○아파트 (1,200세대, 서울 강남)</div>
-          <div class="lc-sub">안내문 3회 발송 → 해임 완료 ✓</div>
-        </div>
-        <svg class="lc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      <div class="rps-title">
+        ⚠️ 주의사항
+        <span class="rps-badge warn-badge">4건</span>
+        ${mkToggle('sec4')}
       </div>
-      <div class="link-card" onclick="gotoCase(1)">
-        <div class="lc-l">
-          <div class="lc-title">○○아파트 (1,500세대, 인천 부평)</div>
-          <div class="lc-sub">3단계 안내 전략 → 해임 완료 ✓</div>
-        </div>
-        <svg class="lc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-      </div>
-      <div class="link-card" onclick="gotoCase(2)">
-        <div class="lc-l">
-          <div class="lc-title">○○아파트 (800세대, 경기 부천)</div>
-          <div class="lc-sub">동시 안건 진행 → 절차 하자 실패 ✗</div>
-        </div>
-        <svg class="lc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      <div class="warn-box" id="sec4">
+        <p>⚠ 서면 동의 없이 투표 진행 시 해임 무효 처리 가능</p>
+        <p>⚠ 다른 안건과 동시 진행 금지</p>
+        <p>⚠ 투표 참여율 과반 미달 시 부결</p>
+        <p>⚠ 동의서는 입주자(소유자) 본인만 서명 가능, 세입자 서명 무효</p>
       </div>
     </div>
 
-    <!-- 생성된 문서 -->
+    <!-- 섹션 5: 유사 사례 -->
     <div class="rp-sec">
-      <div class="rp-sec-title"><div class="dot-dec"></div>생성된 문서</div>
-      <div class="link-card" onclick="dlDoc('해임 동의서 초안')">
-        <div class="lc-l">
-          <div class="lc-title">해임 동의서 초안</div>
-          <div class="lc-sub">서면 동의 수집용</div>
-        </div>
-        <svg class="lc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <div class="rps-title">
+        📋 유사 사례
+        <span class="rps-badge">3건</span>
+        ${mkToggle('sec5')}
       </div>
-      <div class="link-card" onclick="dlDoc('투표 요청서')">
-        <div class="lc-l">
-          <div class="lc-title">투표 요청서</div>
-          <div class="lc-sub">임시회의 소집 요청서</div>
+      <div class="rps-body" id="sec5">
+        <div class="case-row" onclick="gotoCase(0)">
+          <span class="tag success">성공</span>
+          <div class="cr-info">
+            <div class="cr-name">○○아파트</div>
+            <div class="cr-sub">1,200세대 · 서울 강남 · 3개월</div>
+            <div class="cr-desc">안내문 3회 → 재투표 → 해임 완료</div>
+          </div>
+          <span class="cr-arr">›</span>
         </div>
-        <svg class="lc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      </div>
-      <div class="link-card" onclick="dlDoc('투표 안내문')">
-        <div class="lc-l">
-          <div class="lc-title">투표 안내문 (3회용)</div>
-          <div class="lc-sub">세대 배포용 공고문</div>
+        <div class="case-row" onclick="gotoCase(2)">
+          <span class="tag fail">실패</span>
+          <div class="cr-info">
+            <div class="cr-name">□□아파트</div>
+            <div class="cr-sub">2,000세대 · 인천 부평 · 10개월+</div>
+            <div class="cr-desc">동시 진행 → 절차 하자 → 소송중</div>
+          </div>
+          <span class="cr-arr">›</span>
         </div>
-        <svg class="lc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <div class="case-row" onclick="gotoCase(1)">
+          <span class="tag success">성공</span>
+          <div class="cr-info">
+            <div class="cr-name">△△아파트</div>
+            <div class="cr-sub">800세대 · 경기 수원 · 6주</div>
+            <div class="cr-desc">사유 명시 → 1회 투표 확정 성공</div>
+          </div>
+          <span class="cr-arr">›</span>
+        </div>
       </div>
     </div>
 
-    <!-- 관련 법령 -->
+    <!-- 섹션 6: 생성된 문서 -->
     <div class="rp-sec">
-      <div class="rp-sec-title"><div class="dot-dec"></div>관련 법령</div>
-      <div class="link-card" onclick="showLaw('공동주택관리법 시행령 제12조①')">
-        <div class="lc-l">
-          <div class="lc-title">공동주택관리법 시행령 제12조①</div>
-          <div class="lc-sub">해임 서면동의 요건</div>
-        </div>
-        <svg class="lc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      <div class="rps-title">
+        📄 생성된 문서
+        <span class="rps-badge success-badge">3건</span>
+        ${mkToggle('sec6')}
       </div>
-      <div class="link-card" onclick="showLaw('공동주택관리법 시행령 제12조②')">
-        <div class="lc-l">
-          <div class="lc-title">공동주택관리법 시행령 제12조②</div>
-          <div class="lc-sub">서면동의 방법 및 절차</div>
+      <div class="rps-body" id="sec6">
+        <div class="doc-row">
+          <span class="doc-status done">완료</span>
+          <div class="doc-info">
+            <div class="doc-name">해임 동의서 초안</div>
+            <div class="doc-fmt">.docx / .pdf / .hwp</div>
+          </div>
+          <button class="doc-dl" onclick="dlDoc('해임 동의서 초안')">↓</button>
         </div>
-        <svg class="lc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        <div class="doc-row">
+          <span class="doc-status done">완료</span>
+          <div class="doc-info">
+            <div class="doc-name">투표 요청서</div>
+            <div class="doc-fmt">.docx / .pdf / .hwp</div>
+          </div>
+          <button class="doc-dl" onclick="dlDoc('투표 요청서')">↓</button>
+        </div>
+        <div class="doc-row pending">
+          <span class="doc-status pend">예정</span>
+          <div class="doc-info">
+            <div class="doc-name">투표 안내문</div>
+            <div class="doc-fmt">다음 단계에서 생성</div>
+          </div>
+        </div>
       </div>
-      <div class="link-card" onclick="showLaw('공동주택관리법 시행령 제12조③')">
-        <div class="lc-l">
-          <div class="lc-title">공동주택관리법 시행령 제12조③</div>
-          <div class="lc-sub">의결 정족수 및 무효 처리</div>
+    </div>
+
+    <!-- 섹션 7: 관련 법령 -->
+    <div class="rp-sec">
+      <div class="rps-title">
+        ⚖️ 관련 법령
+        ${mkToggle('sec7')}
+      </div>
+      <div class="rps-body" id="sec7">
+        <div class="law-row" onclick="showLaw('공동주택관리법 시행령 제12조①')">
+          <div class="law-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 6h18M3 12h18M3 18h18"/>
+            </svg>
+          </div>
+          <div class="law-info">
+            <div class="law-name">공동주택관리법 시행령 제12조①</div>
+            <div class="law-sub">해임 서면동의 요건</div>
+          </div>
+          <span class="law-arr">›</span>
         </div>
-        <svg class="lc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        <div class="law-row" onclick="showLaw('공동주택관리법 시행령 제12조②')">
+          <div class="law-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 6h18M3 12h18M3 18h18"/>
+            </svg>
+          </div>
+          <div class="law-info">
+            <div class="law-name">공동주택관리법 시행령 제12조②</div>
+            <div class="law-sub">서면동의 방법 및 절차</div>
+          </div>
+          <span class="law-arr">›</span>
+        </div>
+        <div class="law-row" onclick="showLaw('공동주택관리법 시행령 제12조③')">
+          <div class="law-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 6h18M3 12h18M3 18h18"/>
+            </svg>
+          </div>
+          <div class="law-info">
+            <div class="law-name">공동주택관리법 시행령 제12조③</div>
+            <div class="law-sub">의결 정족수 및 무효 처리</div>
+          </div>
+          <span class="law-arr">›</span>
+        </div>
       </div>
     </div>
   `;
+}
+
+/* ── 섹션 토글 ─────────────────────────────── */
+function toggleSec(id) {
+  const body = document.getElementById(id);
+  if (!body) return;
+  const isCollapsed = body.classList.contains('collapsed');
+  body.classList.toggle('collapsed', !isCollapsed);
+
+  /* 버튼 아이콘 전환 */
+  const sec = body.closest('.rp-sec');
+  if (sec) {
+    const btn = sec.querySelector('.rps-toggle');
+    if (btn) btn.textContent = isCollapsed ? '∧' : '∨';
+  }
 }
 
 function gotoCase(i) {
@@ -1255,11 +1621,23 @@ function addUser(text) {
   d.appendChild(b); $msgs.appendChild(d); scrollBot();
 }
 
-function addAI(html, btns) {
+function addAI(html, btns, isDone) {
   const d = document.createElement('div'); d.className='msg ai';
+
+  /* AI 라벨 */
+  const label = document.createElement('div');
+  label.className = 'ai-label';
+  label.innerHTML = `
+    <span class="ai-badge">AI</span>
+    <span class="ai-name">아파트집사 AI</span>
+    ${isDone ? '<span class="ai-done">분석 완료</span>' : ''}
+  `;
+  d.appendChild(label);
+
   const b = document.createElement('div'); b.className='msg-bubble';
   const p = document.createElement('p'); p.innerHTML = html;
   b.appendChild(p); d.appendChild(b);
+
   if (btns?.length) {
     const wrap = document.createElement('div'); wrap.className='qbtns';
     btns.forEach(btn => {
